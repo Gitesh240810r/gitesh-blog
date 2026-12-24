@@ -17,6 +17,8 @@ the next check retries automatically.
 from __future__ import annotations
 
 import argparse
+import os
+import shutil
 import subprocess
 import sys
 import time
@@ -27,6 +29,31 @@ ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_POSTS = ROOT / "posts"
 BUILD = ROOT / "tools" / "build.py"
 LOG = ROOT / "tools" / "auto_publish.log"
+
+
+def find_git() -> str:
+    """Find a Git executable that Python can actually launch.
+
+    PATH can point at a MSYS/Unix git build, which Windows Python cannot run.
+    Prefer the native Git for Windows installation.
+    """
+    override = os.environ.get("GIT_EXE")
+    if override and Path(override).is_file():
+        return override
+    for candidate in (
+        r"C:\Program Files\Git\cmd\git.exe",
+        r"C:\Program Files\Git\mingw64\bin\git.exe",
+        r"C:\Program Files\Git\usr\bin\git.exe",
+    ):
+        if Path(candidate).is_file():
+            return candidate
+    found = shutil.which("git")
+    if found and Path(found).suffix.lower() == ".exe" and "ucrt64" not in found.lower():
+        return found
+    return "git"
+
+
+GIT = find_git()
 
 IGNORE_PARTS = {".git", ".obsidian", ".trash"}
 IGNORE_SUFFIXES = {".tmp", ".swp", ".swx", ".lock", ".bak", ".log"}
@@ -65,7 +92,7 @@ def run(command, cwd=ROOT, check=True):
 
 
 def git(*args, check=True):
-    return run(["git", *args], check=check)
+    return run([GIT, *args], check=check)
 
 
 def snapshot(posts: Path) -> dict[str, tuple[int, int]]:
@@ -98,15 +125,15 @@ def ensure_git_ready() -> None:
             "  git commit -m 'Initial blog'\n"
             "  gh repo create gitesh-blog --public --source=. --remote=origin --push"
         )
-    name = run(["git", "config", "user.name"], check=False).stdout.strip()
-    email = run(["git", "config", "user.email"], check=False).stdout.strip()
+    name = git("config", "user.name", check=False).stdout.strip()
+    email = git("config", "user.email", check=False).stdout.strip()
     if not name or not email:
         raise RuntimeError(
             "Git identity is not configured. Run:\n"
             "  git config --global user.name 'Your Name'\n"
             "  git config --global user.email 'you@example.com'"
         )
-    remotes = run(["git", "remote"], check=False).stdout.split()
+    remotes = git("remote", check=False).stdout.split()
     if not remotes:
         raise RuntimeError(
             "No git remote. Add the GitHub remote, for example:\n"
@@ -124,9 +151,9 @@ def stage_paths(posts: Path) -> None:
             except ValueError:
                 pass
     if paths:
-        run(["git", "add", "--", *map(str, paths)])
+        git("add", "--", *map(str, paths))
     else:
-        run(["git", "add", "-A"])
+        git("add", "-A")
 
 
 def publish(posts: Path, message: str | None = None) -> bool:
@@ -135,20 +162,20 @@ def publish(posts: Path, message: str | None = None) -> bool:
     run([sys.executable, str(BUILD), "--posts", posts, "--images", ROOT / "docs" / "images"])
     stage_paths(posts)
 
-    if run(["git", "diff", "--cached", "--quiet"], check=False).returncode == 0:
+    if git("diff", "--cached", "--quiet", check=False).returncode == 0:
         log("No changes to publish.")
         return True
 
     commit_message = message or f"Publish: {datetime.now():%Y-%m-%d %H:%M}"
-    run(["git", "commit", "-m", commit_message])
+    git("commit", "-m", commit_message)
 
     for attempt in range(1, 4):
-        result = run(["git", "push"], check=False)
+        result = git("push", check=False)
         if result.returncode == 0:
             log("Pushed to origin.")
             return True
         log(f"Push failed (attempt {attempt}); rebasing and retrying.")
-        run(["git", "pull", "--rebase"], check=False)
+        git("pull", "--rebase", check=False)
     raise RuntimeError("Could not push after 3 attempts. Check the remote and authentication.")
 
 
