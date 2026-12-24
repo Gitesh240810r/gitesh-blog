@@ -78,7 +78,8 @@ prototype folder.
 3. The builder turns the Markdown into article HTML and writes
    `docs/articles.js` (the data the site reads).
 4. The watcher commits the post and build output and pushes to `main`.
-5. GitHub Actions runs `tools/build.py` again and deploys `docs/` to Pages.
+5. GitHub Pages publishes the `docs/` folder to the public site (the repo is
+   configured with Pages source `main` / `/docs`).
 
 The GitHub repo is public, so GitHub Pages is available on the free plan.
 
