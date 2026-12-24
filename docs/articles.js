@@ -1,17 +1,5 @@
 window.articles = [
   {
-    "slug": "zz-watcher-test",
-    "title": "Watcher smoke test",
-    "date": "2026-12-24",
-    "label": "DEC 24, 2026",
-    "category": "Test",
-    "read": "1 MIN READ",
-    "excerpt": "Temporary post used to verify the auto-publish watcher.",
-    "cover": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221200%22%20height%3D%22800%22%3E%3Crect%20width%3D%221200%22%20height%3D%22800%22%20fill%3D%22%238a4fbf%22%2F%3E%3Ctext%20x%3D%22600%22%20y%3D%22455%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22220%22%20font-weight%3D%22700%22%20fill%3D%22%23ffffff%22%20text-anchor%3D%22middle%22%3ET%3C%2Ftext%3E%3C%2Fsvg%3E",
-    "body": "<p>This is a temporary note that should appear, then disappear, after the watcher commits and pushes.<\/p>",
-    "text": "This is a temporary note that should appear, then disappear, after the watcher commits and pushes."
-  },
-  {
     "slug": "the-quiet-craft-of-building-things-well",
     "title": "The quiet craft of building things well",
     "date": "2026-12-18",
