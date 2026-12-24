@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f9fc">
+  <meta name="description" content="Notes on building, learning, design and the internet by Gitesh.">
+  <title>Writing — Gitesh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:light;--bg:#f7f9fc;--surface:#fff;--surface-2:#f0f4fa;--ink:#182334;--muted:#68778b;--line:#e3e9f1;--blue:#315fce;--blue-2:#eaf0ff;--shadow:0 18px 50px #20385b0c}
+    [data-theme="dark"]{color-scheme:dark;--bg:#101722;--surface:#172231;--surface-2:#1d2b3d;--ink:#edf3fb;--muted:#a1afc1;--line:#2a394c;--blue:#91adff;--blue-2:#202f4d;--shadow:0 18px 50px #0003}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",sans-serif;-webkit-font-smoothing:antialiased;transition:background .2s,color .2s}a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}.shell{width:min(1050px,calc(100% - 56px));margin:auto}
+    .announcement{height:34px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center;font:10px "DM Mono",monospace;letter-spacing:.1em;color:var(--muted)}.announcement span{color:var(--blue);margin-right:9px}
+    header{height:78px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.04em}.brand-mark{width:33px;height:33px;border-radius:10px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:700 16px "DM Mono",monospace}.brand-mark span{color:var(--blue)}.brand small{display:block;color:var(--muted);font:9px "DM Mono",monospace;letter-spacing:.12em;margin-top:3px}.nav{display:flex;align-items:center;gap:29px}.nav a{font-size:12px;color:var(--muted)}.nav a:hover,.nav a.current{color:var(--ink)}.nav a.current{font-weight:700}.nav-tools{display:flex;gap:9px;align-items:center}.icon-btn{width:35px;height:35px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--muted);display:grid;place-items:center}.icon-btn:hover{color:var(--blue);border-color:var(--blue)}.menu-btn{display:none}
+    .page-intro{padding:77px 0 49px;display:flex;justify-content:space-between;align-items:end;gap:40px}.kicker{font:10px "DM Mono",monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--blue);display:flex;align-items:center;gap:9px}.kicker:before{content:"";width:18px;height:1px;background:var(--blue)}h1,h2,h3,p{margin-top:0}.page-intro h1{font:800 clamp(48px,7vw,72px)/1.02 Manrope,sans-serif;letter-spacing:-.075em;margin:17px 0 15px}.page-intro p{max-width:510px;color:var(--muted);font-size:15px;line-height:1.75;margin:0}.intro-note{max-width:210px;border-left:1px solid var(--line);padding:4px 0 4px 18px;color:var(--muted);font:11px/1.8 "DM Mono",monospace}.intro-note b{display:block;color:var(--ink);font-weight:500;margin-bottom:5px}
+    .section-top{display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-top:1px solid var(--line);font:10px "DM Mono",monospace;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}.section-top strong{font-weight:400;color:var(--blue)}
+    .featured{display:grid;grid-template-columns:1.05fr .95fr;min-height:300px;background:var(--surface);border:1px solid var(--line);border-radius:13px;overflow:hidden;box-shadow:var(--shadow);transition:transform .2s,border-color .2s}.featured:hover{transform:translateY(-3px);border-color:var(--blue)}.featured-copy{padding:36px 39px;display:flex;flex-direction:column;align-items:flex-start}.pill{font:9px "DM Mono",monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--blue);background:var(--blue-2);padding:7px 10px;border-radius:5px}.featured h2{font:700 clamp(27px,3.5vw,39px)/1.14 Manrope,sans-serif;letter-spacing:-.055em;margin:22px 0 12px;max-width:430px}.featured-copy>p{color:var(--muted);font-size:13px;line-height:1.8;max-width:430px;margin-bottom:23px}.meta{font:10px "DM Mono",monospace;color:var(--muted);letter-spacing:.015em}.featured-link{margin-top:auto;padding-top:25px;color:var(--blue);font:10px "DM Mono",monospace;letter-spacing:.08em}.featured-art{position:relative;min-height:300px;overflow:hidden;background:linear-gradient(140deg,#eaf0ff,#dce7fb 55%,#f1f5fc)}[data-theme="dark"] .featured-art{background:linear-gradient(140deg,#1c2b49,#263c61 55%,#19283f)}.art-lines{position:absolute;inset:0;background-image:linear-gradient(#315fce16 1px,transparent 1px),linear-gradient(90deg,#315fce16 1px,transparent 1px);background-size:32px 32px;mask-image:linear-gradient(130deg,transparent,#000)}.orb{position:absolute;width:245px;height:245px;border:1px solid #315fce66;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-25deg) scaleY(.65)}.orb:after{content:"";position:absolute;inset:23px;border:1px solid #315fce55;border-radius:50%}.orb.two{width:320px;height:320px;transform:translate(-50%,-50%) rotate(55deg) scaleY(.6);border-color:#315fce35}.orb.two:after{inset:38px}.core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-8deg);width:94px;height:94px;border-radius:25px;background:linear-gradient(145deg,#fff,#cbd9fa);box-shadow:0 22px 55px #315fce38;display:grid;place-items:center;color:#23438e;font:800 49px Manrope,sans-serif;letter-spacing:-.1em}.art-label{position:absolute;bottom:21px;left:23px;color:#315fce;font:9px "DM Mono",monospace;letter-spacing:.12em}.art-coordinate{position:absolute;right:22px;top:20px;color:#315fceaa;font:9px/1.7 "DM Mono",monospace;text-align:right}
+    .archive{padding-top:78px}.archive-head{display:flex;justify-content:space-between;align-items:end;gap:25px;padding:18px 0 20px}.archive-head h2{font:700 31px Manrope,sans-serif;letter-spacing:-.06em;margin:0 0 5px}.archive-head p{color:var(--muted);font-size:12px;margin:0}.search{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:0 12px;height:38px;color:var(--muted);min-width:205px}.search input{width:100%;border:0;outline:0;background:transparent;color:var(--ink);font-size:11px}.search input::placeholder{color:var(--muted)}.filters{display:flex;gap:7px;flex-wrap:wrap;padding:0 0 17px}.filter{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:6px;padding:8px 12px;font:10px "DM Mono",monospace}.filter:hover,.filter.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+    .posts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.post{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:23px 24px 20px;min-height:196px;color:var(--ink);transition:transform .2s,border-color .2s,box-shadow .2s}.post:hover{transform:translateY(-3px);border-color:var(--blue);box-shadow:var(--shadow)}.post-top{width:100%;display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.post-category{font:9px "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}.post-arrow{color:var(--muted);font-size:17px}.post h3{font:700 19px/1.3 Manrope,sans-serif;letter-spacing:-.035em;margin:0 0 9px}.post p{font-size:12px;line-height:1.7;color:var(--muted);margin:0 0 18px}.post .meta{margin-top:auto}.post-thumb{width:100%;height:104px;object-fit:cover;border-radius:7px;margin:0 0 16px;background:var(--surface-2)}.archive-more{display:flex;justify-content:center;padding:24px 0 0}.archive-more a{border:1px solid var(--line);border-radius:7px;padding:11px 16px;color:var(--blue);font:10px "DM Mono",monospace;letter-spacing:.07em}.archive-more a:hover{border-color:var(--blue);background:var(--blue-2)}.empty{grid-column:1/-1;padding:35px 0;color:var(--muted);font-size:13px}
+    .about{margin-top:85px;border-top:1px solid var(--line);padding:26px 0 54px;display:grid;grid-template-columns:.7fr 1.3fr;gap:35px}.about-label{font:10px "DM Mono",monospace;color:var(--blue);letter-spacing:.1em}.about h2{font:700 35px/1.12 Manrope,sans-serif;letter-spacing:-.06em;margin:0 0 13px}.about p{font-size:13px;line-height:1.8;color:var(--muted);max-width:560px;margin:0 0 16px}.text-link{font:10px "DM Mono",monospace;color:var(--blue);letter-spacing:.08em}
+    footer{border-top:1px solid var(--line);min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px;color:var(--muted);font:9px "DM Mono",monospace;letter-spacing:.08em}.footer-brand{font:700 19px Manrope,sans-serif;letter-spacing:-.08em;color:var(--ink)}.footer-brand span{color:var(--blue)}
+    .reader{display:none;padding:43px 0 85px}.reader.open{display:block}.listing.hidden{display:none}.back{border:0;background:none;padding:8px 0;color:var(--muted);font:10px "DM Mono",monospace;letter-spacing:.08em}.back:hover{color:var(--blue)}.article-head{max-width:700px;margin:67px auto 45px}.article-head h1{font:800 clamp(38px,6vw,64px)/1.08 Manrope,sans-serif;letter-spacing:-.07em;margin:18px 0}.article-head p{font-size:16px;line-height:1.8;color:var(--muted)}.article-body{max-width:650px;margin:auto;border-top:1px solid var(--line);padding-top:35px}.article-body p{font-size:16px;line-height:1.95;margin:0 0 24px;color:var(--ink)}.article-end{text-align:center;color:var(--muted);font:9px "DM Mono",monospace;letter-spacing:.12em;padding-top:30px}
+    @media(max-width:720px){.shell{width:calc(100% - 36px)}.announcement{font-size:8px}.nav{display:none;position:absolute;z-index:5;top:112px;left:18px;right:18px;padding:17px;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);flex-direction:column;align-items:flex-start;gap:17px}.nav.show{display:flex}.menu-btn{display:grid}.page-intro{padding:60px 0 38px;display:block}.page-intro h1{font-size:55px}.intro-note{margin-top:25px;max-width:100%}.featured{grid-template-columns:1fr}.featured-art{min-height:220px;grid-row:1}.featured-copy{padding:27px}.featured h2{font-size:31px}.archive{padding-top:62px}.archive-head{align-items:flex-start;flex-direction:column}.search{width:100%}.posts{grid-template-columns:1fr}.post{min-height:175px}.about{grid-template-columns:1fr;gap:17px;margin-top:65px}.about h2{font-size:32px}footer{flex-wrap:wrap;padding:17px 0;font-size:8px}footer span:nth-child(2){display:none}.article-head{margin:52px auto 34px}.article-body p{font-size:15px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+  
+.article-hero{max-width:700px;margin:0 auto 28px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface-2)}
+.article-hero img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.article-body h2{font:700 28px/1.25 Manrope,sans-serif;letter-spacing:-.04em;margin:34px 0 12px}
+.article-body h3{font:700 22px/1.3 Manrope,sans-serif;letter-spacing:-.03em;margin:28px 0 10px}
+.article-body h4{font:700 18px/1.4 Manrope,sans-serif;margin:24px 0 8px}
+.article-body ul,.article-body ol{margin:0 0 24px;padding-left:22px}
+.article-body li{margin:0 0 7px}
+.article-body li>ul,.article-body li>ol{margin:8px 0 0}
+.article-body blockquote{margin:0 0 24px;padding:14px 20px;border-left:3px solid var(--blue);background:var(--surface-2);border-radius:0 8px 8px 0;color:var(--muted)}
+.article-body blockquote p{margin:0 0 8px}
+.article-body blockquote p:last-child{margin:0}
+.article-body code{font-family:"DM Mono",monospace;font-size:.9em;background:var(--surface-2);padding:2px 6px;border-radius:4px}
+.article-body pre{background:var(--surface-2);padding:18px;border-radius:10px;overflow:auto;margin:0 0 24px}
+.article-body pre code{background:none;padding:0;font-size:13px}
+.article-body a{color:var(--blue)}
+.article-body hr{border:0;border-top:1px solid var(--line);margin:32px 0}
+.article-body img{border-radius:10px}
+.article-body .md-figure{margin:0 0 24px}
+.article-body .md-figure img{width:100%;height:auto;border-radius:10px}
+.article-body .broken-image{color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+  <div class="announcement"><span>✳</span> A SMALL CORNER OF THE INTERNET · BUILT TO BE READ</div>
+  <header class="shell">
+    <a class="brand" href="#" aria-label="Gitesh home"><span class="brand-mark">g<span>.</span></span><span>GITESH<small>PERSONAL NOTES</small></span></a>
+    <nav class="nav" id="nav"><a class="current" href="#writing">Writing</a><a href="#about">About</a><a href="mailto:hello@example.com">Contact ↗</a></nav>
+    <div class="nav-tools">
+      <button class="icon-btn" id="theme" aria-label="Toggle colour theme" title="Toggle theme">◐</button>
+      <button class="icon-btn menu-btn" id="menu" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <main class="shell listing" id="listing">
+    <section class="page-intro">
+      <div><div class="kicker">THE NOTEBOOK / VOL. 01</div><h1>Blog<span style="color:var(--blue)">.</span></h1><p>Thoughts on technology, design, learning, and the process of making things. A growing collection of ideas, experiments, and things worth keeping.</p></div>
+      <aside class="intro-note"><b>AN OPEN NOTEBOOK</b>Written slowly. Updated occasionally. Always a work in progress.</aside>
+    </section>
+
+    <div class="section-top"><strong>01 / FEATURED</strong><span>ONE TO START WITH</span></div>
+    <button class="featured" data-post="0" style="text-align:left;color:inherit;font:inherit;cursor:pointer">
+      <div class="featured-copy"><span class="pill" id="featured-pill">Featured</span><h2 id="featured-title"></h2><p id="featured-excerpt"></p><div class="meta" id="featured-meta"></div><div class="featured-link">READ THE ARTICLE&nbsp; ↗</div></div>
+      <div class="featured-art" aria-hidden="true"><div class="art-lines"></div><div class="orb"></div><div class="orb two"></div><div class="core">g<span style="color:#315fce">.</span></div><div class="art-label">FIELD NOTES / 001</div><div class="art-coordinate">13°04' N<br>80°16' E</div></div>
+    </button>
+
+    <section class="archive" id="writing">
+      <div class="section-top"><strong>02 / THE ARCHIVE</strong><span id="count">06 ENTRIES</span></div>
+      <div class="archive-head"><div><h2>Latest writing</h2><p>Browse the notes by topic, or search for something specific.</p></div><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Search the archive…" aria-label="Search articles"></label></div>
+      <div class="filters" id="filters"></div>
+      <div class="posts" id="posts"></div><div class="archive-more"><a href="articles.html">VIEW ALL ARTICLES ↗</a></div>
+    </section>
+
+    <section class="about" id="about"><div class="about-label">03 / A LITTLE CONTEXT</div><div><h2>A place to think<br>in public.</h2><p>I'm Gitesh. This is my personal space for sharing what I'm learning, building, and thinking about. Expect notes on software, the web, design, and the occasional idea that doesn't fit anywhere else.</p><a class="text-link" href="mailto:hello@example.com">GET IN TOUCH ↗</a></div></section>
+  </main>
+
+  <main class="shell reader" id="reader">
+    <button class="back" id="back">← &nbsp; BACK TO ALL WRITING</button>
+    <article><div class="article-head"><div class="kicker" id="article-kicker"></div><h1 id="article-title"></h1><p id="article-excerpt"></p><div class="meta" id="article-meta"></div></div><div class="article-hero" id="article-hero"></div><div class="article-body" id="article-body"></div><div class="article-end">— END OF NOTE —</div></article>
+  </main>
+
+  <footer class="shell"><a href="#" class="footer-brand">g<span>.</span></a><span>MADE WITH CARE & CURIOSITY</span><span>© 2026 GITESH</span><a href="#" class="text-link">BACK TO TOP ↑</a></footer>
+
+  <script src="articles.js"></script>
+  <script>
+    const articles = window.articles || [];
+    const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    function renderFeatured(){
+      const btn=document.querySelector(".featured");
+      if(!articles.length){btn.style.display="none";return}
+      btn.style.display="";
+      const a=articles[0];
+      document.getElementById("featured-pill").textContent="Featured · "+a.category;
+      document.getElementById("featured-title").textContent=a.title;
+      document.getElementById("featured-excerpt").textContent=a.excerpt;
+      document.getElementById("featured-meta").textContent=a.label+"  ·  "+a.read;
+      btn.dataset.post="0";
+    }
+    function renderFilters(){
+      const host=document.getElementById("filters");
+      const cats=["All",...new Set(articles.map(a=>a.category))];
+      host.innerHTML="";
+      cats.forEach(c=>{
+        const b=document.createElement("button");
+        b.type="button";b.className="filter"+(c==="All"?" active":"");
+        b.dataset.category=c;b.textContent=c==="All"?"All notes":c;
+        host.appendChild(b);
+      });
+    }
+    let category="All";
+    const posts=document.getElementById("posts"), search=document.getElementById("search");
+    function render(){
+      const q=search.value.trim().toLowerCase();
+      const visible=articles.map((a,i)=>({...a,index:i})).filter(a=>(category==="All"||a.category===category)&&(`${a.title} ${a.excerpt} ${a.category} ${a.text || ""}`).toLowerCase().includes(q));
+      document.getElementById("count").textContent=String(visible.length).padStart(2,"0")+" ENTRIES";
+      posts.innerHTML="";
+      const homeVisible=visible.slice(0,3);
+      if(!homeVisible.length){posts.innerHTML='<div class="empty">No notes found. Try a different search or category.</div>';return}
+      homeVisible.forEach(a=>{
+        const card=document.createElement("button");card.className="post";card.type="button";card.dataset.post=a.index;
+        card.innerHTML=`<img class="post-thumb" src="${a.cover}" alt="" loading="lazy"><div class="post-top"><span class="post-category">${esc(a.category)}</span><span class="post-arrow">↗</span></div><h3>${esc(a.title)}</h3><p>${esc(a.excerpt)}</p><div class="meta">${a.label} &nbsp;·&nbsp; ${a.read}</div>`;
+        card.addEventListener("click",()=>openArticle(a.index));posts.appendChild(card);
+      });
+    }
+    function openArticle(i, push=true){
+      const a=articles[i];document.getElementById("listing").classList.add("hidden");document.getElementById("reader").classList.add("open");
+      document.getElementById("article-kicker").textContent=a.category+" / FIELD NOTE";
+      document.getElementById("article-title").textContent=a.title;document.getElementById("article-excerpt").textContent=a.excerpt;
+      document.getElementById("article-meta").textContent=a.label+"  ·  "+a.read;
+      const hero=document.getElementById("article-hero");
+      if(a.cover){hero.style.display="";let img=hero.querySelector("img");if(!img){img=document.createElement("img");img.alt="";hero.appendChild(img)}img.src=a.cover}
+      else hero.style.display="none";
+      const body=document.getElementById("article-body");body.innerHTML=a.body;
+      if(push!==false)history.pushState({article:i},"","#article-"+(i+1));
+      window.scrollTo({top:0,behavior:"smooth"});
+    }
+    function closeArticle(){document.getElementById("reader").classList.remove("open");document.getElementById("listing").classList.remove("hidden");history.pushState({},"",location.pathname);window.scrollTo({top:0,behavior:"smooth"})}
+    posts.addEventListener("click",e=>{const card=e.target.closest("[data-post]");if(card)openArticle(Number(card.dataset.post))});
+    document.querySelector(".featured").addEventListener("click",()=>{if(articles.length)openArticle(0);});
+    document.getElementById("back").addEventListener("click",closeArticle);
+    search.addEventListener("input",render);
+    document.getElementById("filters").addEventListener("click",e=>{const b=e.target.closest("[data-category]");if(!b)return;category=b.dataset.category;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));render()});
+    document.getElementById("theme").addEventListener("click",()=>{const dark=document.documentElement.dataset.theme!=="dark";document.documentElement.dataset.theme=dark?"dark":"light";localStorage.setItem("gitesh-blog-theme",dark?"dark":"light")});
+    if(localStorage.getItem("gitesh-blog-theme")==="dark")document.documentElement.dataset.theme="dark";
+    document.getElementById("menu").addEventListener("click",()=>document.getElementById("nav").classList.toggle("show"));
+    document.querySelectorAll("#nav a").forEach(a=>a.addEventListener("click",()=>document.getElementById("nav").classList.remove("show")));
+    window.addEventListener("popstate",()=>{
+      const m=location.hash.match(/^#article-(\d+)$/);
+      if(m){const i=Number(m[1])-1;if(articles[i])openArticle(i,false);}
+      else if(document.getElementById("reader").classList.contains("open"))closeArticle();
+    });
+    renderFeatured();
+    renderFilters();
+    render();
+    const hash=location.hash.match(/^#article-(\d+)$/);
+    if(hash){const i=Number(hash[1])-1;if(articles[i])openArticle(i,false);}
+  </script>
+</body>
+</html>

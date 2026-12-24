@@ -1,0 +1,20 @@
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Build temp files / logs
+docs/*.js.tmp
+tools/*.log
+
+# Local environment
+.env
+.env.*
