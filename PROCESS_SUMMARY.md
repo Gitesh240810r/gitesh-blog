@@ -9,7 +9,7 @@
 | **Status** | Implemented, tested, and live |
 | **Source of truth** | `C:\Users\gites\OneDrive\Documents\Blog` |
 | **Generated site** | `docs/` |
-| **Verified content commit** | `1af148e` — “Document optional Pages workflow example” |
+| **Verified content commit** | `6336082` — “Move blog source to new Obsidian vault” |
 
 > This is a root-level project note. It is not part of the Pages `docs/` build, so publishing the site does not depend on it.
 
