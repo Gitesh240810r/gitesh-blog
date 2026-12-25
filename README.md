@@ -102,6 +102,10 @@ the publisher.
 4. The watcher commits the generated files and pushes to `main`.
 5. GitHub Pages publishes the `docs/` folder to the public site.
 
+A copy of an optional GitHub Pages workflow is kept at
+`tools/deploy-pages.yml.example`; the live site uses Pages' `/docs` source, so
+that example is not active.
+
 The build is deterministic and skips republishing when nothing changed. A
 single-instance lock prevents duplicate watchers; failed builds are not
 committed.
