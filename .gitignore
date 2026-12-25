@@ -14,6 +14,7 @@ venv/
 # Build temp files / logs
 docs/*.js.tmp
 tools/*.log
+tools/.auto_publish.lock
 
 # Local environment
 .env

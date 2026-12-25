@@ -10,9 +10,17 @@ if errorlevel 1 (
   exit /b 1
 )
 
+if not exist "tools\publish.json" (
+  echo tools\publish.json is missing.
+  echo Add the posts folder path there, then run this again.
+  pause
+  exit /b 1
+)
+
 echo ============================================
 echo  Gitesh blog auto-publisher
-echo  Watches posts\ and pushes changes to GitHub.
+echo  Watches the Obsidian vault Blog folder
+echo  and pushes changes to GitHub.
 echo  Close this window to stop.
 echo ============================================
 python tools/auto_publish.py

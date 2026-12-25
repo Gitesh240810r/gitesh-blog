@@ -38,6 +38,22 @@ PLACEHOLDER = "\u0000"
 IMAGE_LINK = re.compile(r"!\[([^\]]*)\]\(\s*(?:<([^>]*)>|([^)\s]*))\s*\)")
 LINK_LINK = re.compile(r"\[([^\]]*)\]\(\s*(?:<([^>]*)>|([^)\s]*))\s*\)")
 
+CONFIG = Path(__file__).resolve().parent / "publish.json"
+
+
+def configured_posts() -> Path:
+    """Return the configured posts folder, defaulting to the legacy posts/."""
+    repo_root = Path(__file__).resolve().parent.parent
+    try:
+        data = json.loads(CONFIG.read_text(encoding="utf-8"))
+        value = data.get("posts")
+        if value:
+            path = Path(value).expanduser()
+            return path if path.is_absolute() else (repo_root / path)
+    except (OSError, ValueError):
+        pass
+    return repo_root / "posts"
+
 
 # ---------------------------------------------------------------------------
 # Frontmatter
@@ -442,12 +458,17 @@ def build(posts_dir, root, images_dir, check=False):
 def main():
     root = Path(__file__).resolve().parent.parent
     parser = argparse.ArgumentParser(description="Build docs/articles.js from posts/*.md")
-    parser.add_argument("--posts", default=str(root / "posts"))
+    parser.add_argument("--posts", default=None, help="Markdown folder (default: tools/publish.json, else posts/)")
     parser.add_argument("--images", default=str(root / "docs" / "images"))
     parser.add_argument("--check", action="store_true", help="Only report whether the build is stale")
     args = parser.parse_args()
 
-    changed = build(args.posts, root, Path(args.images), check=args.check)
+    posts = Path(args.posts).expanduser().resolve() if args.posts else configured_posts().resolve()
+    if not posts.is_dir():
+        print(f"Post folder not found: {posts}", file=sys.stderr)
+        return 1
+
+    changed = build(posts, root, Path(args.images), check=args.check)
     if args.check:
         print("up to date" if changed else "stale: run without --check")
         return 0 if changed else 1
