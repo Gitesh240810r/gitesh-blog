@@ -2,6 +2,8 @@
 
 A responsive static blog with Markdown-driven articles and automatic GitHub Pages publishing.
 
+For the full architecture, migration, automation, and verification record, see [PROCESS_SUMMARY.md](PROCESS_SUMMARY.md).
+
 ## Where content lives
 
 The source of truth is an external Obsidian vault:
