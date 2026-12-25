@@ -1,17 +1,5 @@
 window.articles = [
   {
-    "slug": "test-article",
-    "title": "A TEST article",
-    "date": "2026-12-25",
-    "label": "DEC 25, 2026",
-    "category": "Building",
-    "read": "6 MIN READ",
-    "excerpt": "Testing to see if the workflow works",
-    "cover": "https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?w=900&q=82",
-    "body": "<p>LASDHIUAFURAUF WF UIAD DAFHA jdgisffa fbaerigaefu jkasgi;ue g uird d;fs;sg adf sdg dhldsl dgdfgdff sdse t snrts er   fnjDsiuis ugwegeabgusfuewv auwrturg;dsfhwahu[daavw awriuuwief'o ] sadwewewtew ewhewui we;; wa ndannwet;; aiyset<\/p>\n<h1>How do headings look like?<\/h1>",
-    "text": "LASDHIUAFURAUF WF UIAD DAFHA jdgisffa fbaerigaefu jkasgi;ue g uird d;fs;sg adf sdg dhldsl dgdfgdff sdse t snrts er fnjDsiuis ugwegeabgusfuewv auwrturg;dsfhwahu[daavw awriuuwief'o ] sadwewewtew ewhewui we;; wa ndannwet;; aiyset How do headings look like?"
-  },
-  {
     "slug": "the-quiet-craft-of-building-things-well",
     "title": "The quiet craft of building things well",
     "date": "2026-12-18",

@@ -8,11 +8,11 @@ For the full architecture, migration, automation, and verification record, see [
 
 The source of truth is an external Obsidian vault:
 
-`C:\Users\gites\OneDrive\Documents\Notes`
+`C:\Users\gites\OneDrive\Documents`
 
 Publish only notes in its `Blog` folder:
 
-`C:\Users\gites\OneDrive\Documents\Notes\Blog\*.md`
+`C:\Users\gites\OneDrive\Documents\Blog\*.md`
 
 Notes anywhere else in the vault stay private. The six existing posts were moved from the repo's old `posts/` folder into `Blog`; the repository history still contains them. Keep posts directly in `Blog` (the builder scans that folder, not subfolders), and keep local images next to the post or in a sibling `images` folder.
 
@@ -60,7 +60,7 @@ Then open <http://localhost:8000/docs/>. The live site is
 
 ```json
 {
-  "posts": "C:/Users/gites/OneDrive/Documents/Notes/Blog"
+  "posts": "C:/Users/gites/OneDrive/Documents/Blog"
 }
 ```
 

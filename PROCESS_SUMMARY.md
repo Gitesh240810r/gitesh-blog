@@ -7,7 +7,7 @@
 | **Live site** | <https://gitesh240810r.github.io/gitesh-blog/> |
 | **Summary date** | 2026-12-25 |
 | **Status** | Implemented, tested, and live |
-| **Source of truth** | `C:\Users\gites\OneDrive\Documents\Notes\Blog` |
+| **Source of truth** | `C:\Users\gites\OneDrive\Documents\Blog` |
 | **Generated site** | `docs/` |
 | **Verified content commit** | `1af148e` — “Document optional Pages workflow example” |
 
@@ -39,7 +39,7 @@ The blog originally kept its source in the repository under `posts/*.md`. A smal
 The process was changed so that:
 
 1. The **Obsidian vault** remains the source of truth.
-2. Only notes in `C:\Users\gites\OneDrive\Documents\Notes\Blog` are published.
+2. Only notes in `C:\Users\gites\OneDrive\Documents\Blog` are published.
 3. Notes elsewhere in the vault stay private and are not read by the builder.
 4. The repository’s old `posts/` folder is retired; its contents remain in Git history.
 5. A local watcher builds and publishes when a note changes, without a separate manual build step.
@@ -60,7 +60,7 @@ The six existing posts were moved into the vault’s `Blog` folder. The repo sti
 
 ```text
 Obsidian vault
-C:\Users\gites\OneDrive\Documents\Notes\Blog\*.md
+C:\Users\gites\OneDrive\Documents\Blog\*.md
         |
         |  file changes (poll + snapshot + debounce)
         v
@@ -109,7 +109,7 @@ The publisher reads this file for the posts folder:
 
 ```json
 {
-  "posts": "C:/Users/gites/OneDrive/Documents/Notes/Blog"
+  "posts": "C:/Users/gites/OneDrive/Documents/Blog"
 }
 ```
 
@@ -196,7 +196,7 @@ The root README documents the vault source, frontmatter, local preview, watcher,
 ## 4. End-to-end process
 
 1. **Create or edit a note** in Obsidian at
-   `C:\Users\gites\OneDrive\Documents\Notes\Blog\<name>.md`.
+   `C:\Users\gites\OneDrive\Documents\Blog\<name>.md`.
 2. **Add frontmatter** (optional but recommended):
    ```markdown
    ---
@@ -336,7 +336,7 @@ Edit `tools/publish.json`:
 
 ```json
 {
-  "posts": "C:/Users/gites/OneDrive/Documents/Notes/Blog"
+  "posts": "C:/Users/gites/OneDrive/Documents/Blog"
 }
 ```
 
@@ -402,6 +402,6 @@ Useful future extensions:
 
 **Repository:** <https://github.com/Gitesh240810r/gitesh-blog>
 
-**Source vault:** `C:\Users\gites\OneDrive\Documents\Notes\Blog`
+**Source folder:** `C:\Users\gites\OneDrive\Documents\Blog`
 
 **Generated site:** `C:\Users\gites\Documents\gitesh-blog\docs\`
